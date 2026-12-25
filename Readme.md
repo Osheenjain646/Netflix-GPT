@@ -2,6 +2,9 @@
 
 - create react app using the vite
 - configure tailwindcss
+- Header
+- Login Form
+- Sign Up From
 
 ## Features
 
