@@ -3,15 +3,17 @@
 - create react app using the vite
 - configure tailwindcss
 - Header
+- routing of app
 - Login Form
 - Sign Up From
+- form validation
+- useRef Hook
 
 ## Features
 
 - Login/SignUp page
   - Sign In/Sign Up Form with Validation
   - redirect to Browse Page after the auth
-
 - Browse(after auth)
   - Header
   - Main Movie

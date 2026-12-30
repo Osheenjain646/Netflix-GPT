@@ -1,9 +1,27 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Header from "./Header";
+import { checkValidData } from "../Utils/Validiate";
 
 const Login = () => {
 
     const [IsSignInForm, setIsSignInForm] = useState(true);
+    const name = useRef(null);
+    const email = useRef(null);
+    const password = useRef(null);
+    const [errMessage, setErrorMessage] = useState();
+
+    const handleButtonClick = () => {
+        const message = checkValidData(
+            email.current.value,
+            password.current.value,
+            name.current?.value
+        );
+        if (!(message === null)){
+            setErrorMessage(message);
+        }else{
+            setErrorMessage("");
+        }
+    }
 
     const toggleForm = () => {
         setIsSignInForm(!IsSignInForm);
@@ -23,22 +41,29 @@ const Login = () => {
                 <h1 className="font-bold text-3xl mb-7">{IsSignInForm ? "Sign In" : "Sign Up"}</h1>
                 {!IsSignInForm && (
                     <input
+                        ref={name}
                         type="text"
                         placeholder="Full Name"
                         className="px-4 py-3.5 mb-4 w-full bg-[#333] border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
                     />
                 )}
                 <input
+                    ref={email}
                     type="text"
-                    placeholder="Email or mobile number"
+                    placeholder="Enter email address"
                     className="px-4 py-3.5 mb-4 w-full bg-[#333] border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
                 />
                 <input
+                    ref={password}
                     type="password"
                     placeholder="Password"
                     className="px-4 py-3.5 mb-6 w-full bg-[#333] border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
                 />
-                <button className="py-3 bg-[#e50914] hover:bg-[#c11119] w-full rounded font-semibold cursor-pointer transition-colors">
+                <p className="text-red-500 font-semibold text-sm mb-4">{errMessage}</p>
+                <button
+                    className="py-3 bg-[#e50914] hover:bg-[#c11119] w-full rounded font-semibold cursor-pointer transition-colors"
+                    onClick={handleButtonClick}
+                >
                     {IsSignInForm ? "Sign In" : "Sign Up"}
                 </button>
                 <div className="flex items-center justify-between text-sm text-gray-400 mt-4">
