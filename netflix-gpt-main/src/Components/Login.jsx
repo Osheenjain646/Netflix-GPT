@@ -8,7 +8,7 @@ const Login = () => {
     const name = useRef(null);
     const email = useRef(null);
     const password = useRef(null);
-    const [errMessage, setErrorMessage] = useState();
+    const [ErrMessage, setErrorMessage] = useState();
 
     const handleButtonClick = () => {
         const message = checkValidData(
@@ -59,7 +59,7 @@ const Login = () => {
                     placeholder="Password"
                     className="px-4 py-3.5 mb-6 w-full bg-[#333] border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-white"
                 />
-                <p className="text-red-500 font-semibold text-sm mb-4">{errMessage}</p>
+                <p className="text-red-500 font-semibold text-sm mb-4">{ErrMessage}</p>
                 <button
                     className="py-3 bg-[#e50914] hover:bg-[#c11119] w-full rounded font-semibold cursor-pointer transition-colors"
                     onClick={handleButtonClick}
